@@ -1,0 +1,973 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Bank Exam Quiz</title>
+
+<style>
+
+body{
+    font-family: Arial, sans-serif;
+    background:#f4f6f9;
+    margin:0;
+    padding:20px;
+}
+
+.container{
+    max-width:1000px;
+    margin:auto;
+}
+
+h1{
+    text-align:center;
+}
+
+/* ========================= */
+/* TIMER AREA */
+/* ========================= */
+
+#timer-container{
+    position:sticky;
+    top:0;
+    z-index:100;
+    background:#f4f6f9;
+    padding-bottom:10px;
+}
+
+#timer{
+    background:#222;
+    color:white;
+    padding:15px;
+    text-align:center;
+    font-size:22px;
+    border-radius:10px;
+    margin-bottom:10px;
+}
+
+.timer-buttons{
+    text-align:center;
+}
+
+#pauseBtn,
+#resumeBtn{
+    padding:10px 20px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-size:16px;
+    margin:5px;
+}
+
+#pauseBtn{
+    background:#ff9800;
+    color:white;
+}
+
+#resumeBtn{
+    background:#28a745;
+    color:white;
+}
+
+.question{
+    background:white;
+    padding:20px;
+    margin-bottom:20px;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.question h3{
+    margin-bottom:15px;
+}
+
+.option{
+    display:block;
+    padding:12px;
+    margin:10px 0;
+    border:1px solid #ccc;
+    border-radius:8px;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.option:hover{
+    background:#f0f0f0;
+}
+
+.selected{
+    background:#cfe2ff;
+    border:2px solid #0d6efd;
+}
+
+.mark-btn{
+    margin-top:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#ff9800;
+    color:white;
+}
+
+.marked{
+    background:#ffcc80 !important;
+}
+
+.review-marked{
+    background:#e0e0e0 !important;
+    border:2px solid #9e9e9e;
+}
+
+.clear-btn{
+    margin-top:10px;
+    margin-left:10px;
+    padding:8px 15px;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    background:#dc3545;
+    color:white;
+}
+
+.submit-btn{
+    width:100%;
+    padding:15px;
+    font-size:20px;
+    border:none;
+    border-radius:10px;
+    background:#28a745;
+    color:white;
+    cursor:pointer;
+    margin-top:20px;
+}
+
+.result-box{
+    background:white;
+    padding:30px;
+    border-radius:12px;
+    text-align:center;
+    box-shadow:0 2px 10px rgba(0,0,0,0.1);
+}
+
+.review-btn{
+    padding:12px 20px;
+    margin-top:20px;
+    border:none;
+    border-radius:10px;
+    background:#007bff;
+    color:white;
+    font-size:18px;
+    cursor:pointer;
+}
+
+.review-question{
+    background:white;
+    padding:20px;
+    margin:20px 0;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+.correct{
+    color:green;
+    font-weight:bold;
+}
+
+.wrong{
+    color:red;
+    font-weight:bold;
+}
+
+.unanswered{
+    color:orange;
+    font-weight:bold;
+}
+
+.correct-answer{
+    background:#d4edda;
+    padding:10px;
+    border-radius:8px;
+    margin-top:10px;
+}
+
+.disabled-option{
+    pointer-events:none;
+    opacity:0.6;
+}
+
+.disabled-btn{
+    opacity:0.6;
+    cursor:not-allowed;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Bank Exam MCQ Quiz</h1>
+
+<!-- ========================= -->
+<!-- TIMER -->
+<!-- ========================= -->
+
+<div id="timer-container">
+
+    <div id="timer">
+        Time Left: 20:00
+    </div>
+
+    <div class="timer-buttons">
+
+        <button id="pauseBtn" onclick="pauseTimer()">
+            Pause
+        </button>
+
+        <button id="resumeBtn" onclick="resumeTimer()" disabled>
+            Resume
+        </button>
+
+    </div>
+
+</div>
+
+<div id="quiz"></div>
+
+<button class="submit-btn" onclick="submitQuiz()">
+Submit Quiz
+</button>
+
+</div>
+
+<script>
+
+// ===============================
+// QUESTIONS AREA
+// ===============================
+
+const questions = [
+
+{q:"The Department for Promotion of Industry and Internal Trade (DPIIT), under the Ministry of Commerce & Industry, recently signed an MoU with Chamber India to strengthen India's startup ecosystem. Which of the following benefits is specifically provided to DPIIT-recognized startups under this agreement?", options:["75% subsidy on patent filing expenses through Startup India","50% concessional membership with access to networking and business services","Automatic equity funding support through SIDBI-managed funds","Priority listing on government procurement platforms"], answer:1},
+
+{q:"The Memorandum of Understanding (MoU) between DPIIT and Chamber India primarily seeks to promote innovation, entrepreneurship, and stronger linkages among which of the following stakeholders?", options:["Universities, State Governments and PSUs","Startups, Corporates and Investors","MSMEs, Banks and Export Councils","Incubators, NGOs and International Agencies"], answer:1},
+
+{q:"Under the DPIIT–Chamber India collaboration, five incubation centres are proposed to be established across India. These centres will mainly support startups working in sectors such as:", options:["Defence manufacturing, mining and shipping","Tourism, textiles and logistics","Skilling, healthcare, agriculture and emerging technologies","Banking, insurance and capital markets"], answer:2},
+
+{q:"Which ministry administers the Department for Promotion of Industry and Internal Trade (DPIIT), the nodal department for startup recognition and industrial policy in India?", options:["Ministry of Finance","Ministry of Commerce & Industry","Ministry of Corporate Affairs","Ministry of MSME"], answer:1},
+
+{q:"DPIIT, which plays a key role in industrial policy, FDI promotion and startup recognition, was renamed from its earlier form in which year?", options:["2016","2017","2018","2019"], answer:3},
+
+{q:"The Unique Identification Authority of India (UIDAI) and the National Forensic Sciences University (NFSU) have entered into a five-year MoU. The primary objective of this partnership is to:", options:["Develop a new digital payment platform","Strengthen cyber resilience of the Aadhaar ecosystem","Create a national blockchain currency framework","Establish a national cyber insurance mechanism"], answer:1},
+
+{q:"The collaboration between UIDAI and NFSU includes joint research in which of the following advanced technology areas?", options:["Quantum computing, robotics and nanotechnology","Artificial Intelligence, Blockchain and Deepfake Detection","Satellite communication, IoT and AR/VR","Semiconductor design, cloud computing and drones"], answer:1},
+
+{q:"Which among the following is NOT specifically mentioned as a focus area under the UIDAI–NFSU MoU?", options:["Digital Forensics","Cybersecurity","Advanced Technology Research","Nuclear Security Research"], answer:3},
+
+{q:"Vivek Chandra Verma, who was associated with the UIDAI–NFSU agreement, currently serves as:", options:["Chairman, UIDAI","Secretary, MeitY","CEO, UIDAI","Director General, CERT-In"], answer:2},
+
+{q:"The National Forensic Sciences University (NFSU), which partnered with UIDAI, has its headquarters located in:", options:["Ahmedabad, Gujarat","Gandhinagar, Gujarat","Surat, Gujarat","Vadodara, Gujarat"], answer:1},
+
+{q:"The Aadhaar programme, administered by UIDAI, was officially launched in:", options:["2008","2009","2010","2011"], answer:2},
+
+{q:"The first Aadhaar number in India was issued in which state?", options:["Gujarat","Karnataka","Andhra Pradesh","Maharashtra"], answer:3},
+
+{q:"Jio Payments Bank Limited (JBPL) recently partnered with Ezeepay as a Business Correspondent (BC). The key objective of this collaboration is to:", options:["Promote international remittance services","Expand last-mile banking access in rural and semi-urban regions","Establish digital stock trading kiosks","Introduce cryptocurrency-based banking solutions"], answer:1},
+
+{q:"Jio Payments Bank, which entered into an agreement with Ezeepay, falls under which category of banking institution regulated by the Reserve Bank of India (RBI)?", options:["Small Finance Bank","Cooperative Bank","Payments Bank","Development Finance Institution"], answer:2},
+
+{q:"Ezeepay, associated with the recent banking access initiative, is best described as:", options:["A public sector banking institution","A fintech and payment solutions platform","A non-banking housing finance company","A payment card network operator"], answer:1},
+
+{q:"Jio Payments Bank Limited (JBPL) was established in:", options:["2015","2016","2017","2018"], answer:3},
+
+{q:"India and Japan recently signed agreements aimed at strengthening bilateral cooperation in which two major areas?", options:["Defence production and maritime security","Artificial intelligence and semiconductor manufacturing","Quantum technology and health research","Renewable energy and digital payments"], answer:2},
+
+{q:"The India–Japan agreements concerning quantum cooperation and health research were signed in:", options:["Mumbai","Bengaluru","New Delhi","Hyderabad"], answer:2},
+
+{q:"Which Japanese dignitary participated in the signing of the India–Japan agreements on quantum technology and health research?", options:["Fumio Kishida","Kimi, Minister for Science and Technology Policy and Minister of State for Space Policy","Yoko Kamikawa","Koichi Hagiuda"], answer:1},
+
+{q:"Union Minister of State (Independent Charge) Jitendra Singh represented India during the signing of agreements with Japan related to science and technology cooperation. He is associated with:", options:["Ministry of Defence","Ministry of External Affairs","Ministry of Science and Technology","Ministry of Electronics and IT"], answer:2},
+
+{q:"Canada's Cape Breton University (CBU) recently signed three MoUs with Indian institutions. The primary purpose of these agreements is to strengthen:", options:["Defence and strategic studies","Higher education partnerships and research collaboration","International trade and commerce","Sports infrastructure development"], answer:1},
+
+{q:"The five-year MoU signed by Cape Breton University seeks to promote student and faculty exchanges with:", options:["Ashoka University","O.P. Jindal Global University","BML Munjal University","Amity University"], answer:2},
+
+{q:"Cape Breton University (CBU), which recently expanded its collaborations with India, was established in:", options:["1965","1970","1974","1980"], answer:2},
+
+{q:"David C. Dingwall, mentioned in connection with the Cape Breton University agreements, serves as:", options:["Chancellor of CBU","President and Vice-Chancellor of CBU","Director of International Relations at CBU","Dean of Research and Innovation"], answer:1},
+
+{q:"Maritime India Foundation (MIF) signed MoUs with IIT Madras, IIT Bombay and Indian Maritime University to establish:", options:["National Shipping Corridors","Maritime Innovation Hubs","Ocean Research Parks","Coastal Security Centres"], answer:1},
+
+{q:"The Maritime Innovation Hub initiative launched through agreements involving MIF is aligned with which national vision?", options:["Make in India 2.0","Digital India","Atmanirbhar Bharat","PM Gati Shakti"], answer:2},
+
+{q:"According to the announcement regarding Maritime Innovation Hubs, approximately how many startups are already working on priority innovation projects?", options:["20 startups on 25 projects","28 startups on 32 projects","36 startups on 40 projects","50 startups on 60 projects"], answer:2},
+
+{q:"The Indian Maritime University (IMU), which is part of the Maritime Innovation Hub initiative, is headquartered in:", options:["Kochi","Visakhapatnam","Chennai","Mumbai"], answer:2},
+
+{q:"The Office of the Principal Scientific Adviser (PSA) to the Government of India and FICCI recently signed an MoU primarily to strengthen India's:", options:["Defence manufacturing ecosystem","Research and Development ecosystem","Digital governance framework","Tourism infrastructure network"], answer:1},
+
+{q:"The MoU between PSA and FICCI was signed at:", options:["Vigyan Bhavan, New Delhi","Kartavya Bhavan, New Delhi","Bharat Mandapam, New Delhi","Udyog Bhavan, New Delhi"], answer:1},
+
+{q:"Which official currently serves as the Principal Scientific Adviser (PSA) to the Government of India?", options:["K. VijayRaghavan","Ajay Kumar Sood","R. Chidambaram","V.K. Saraswat"], answer:1},
+
+{q:"The Federation of Indian Chambers of Commerce and Industry (FICCI), associated with the recent R&D ecosystem initiative, was established in:", options:["1920","1925","1927","1930"], answer:2},
+
+{q:"The agreement between MBDA and the Indian Air Force (IAF) aims to establish a Maintenance, Repair and Mid-Life Overhaul (MRO) capability in India for which missile system?", options:["Astra Mk-I","Meteor","MICA","Akash-NG"], answer:2},
+
+{q:"The MICA missile, for which an MRO facility will be established in India, is best described as a:", options:["Surface-to-air missile","Anti-tank guided missile","Air-to-air missile","Ballistic missile interceptor"], answer:2},
+
+{q:"The recent MBDA–IAF agreement contributes directly to which flagship national initiative emphasizing self-reliance?", options:["Startup India","National Logistics Policy","Atmanirbhar Bharat","PM Gati Shakti"], answer:2},
+
+{q:"The MICA missile is commonly deployed on which combination of fighter aircraft used by the Indian Air Force?", options:["Su-30MKI and MiG-29","Tejas and Jaguar","Rafale and Mirage 2000","MiG-21 and MiG-27"], answer:2},
+
+{q:"MBDA, the European multinational missile manufacturer associated with the MICA MRO facility agreement, was formed in:", options:["1998","2000","2001","2003"], answer:2},
+
+{q:"The Indian Air Force (IAF), which signed the MICA missile support agreement with MBDA, was established in:", options:["1928","1930","1932","1935"], answer:2},
+
+{q:"Which of the following organizations is directly associated with Aadhaar and functions under the Ministry of Electronics and Information Technology (MeitY)?", options:["NFSU","NIC","UIDAI","STQC"], answer:2},
+
+{q:"Among the following recent MoUs and agreements, which one specifically includes provisions related to cryptographic technologies, forensic infrastructure, laboratory excellence, and deepfake detection research?", options:["DPIIT – Chamber India MoU","UIDAI – NFSU MoU","PSA – FICCI MoU","MIF – IITs & IMU MoUs"], answer:1},
+
+{q:"Pixxel, an Indian space technology startup, recently secured a contract from the National Reconnaissance Office (NRO) of the United States of America (USA). The contract is primarily aimed at developing which of the following capabilities?", options:["Synthetic Aperture Radar imaging systems","Advanced hyperspectral remote sensing capabilities","Satellite-based navigation augmentation systems","Low Earth Orbit communication constellations"], answer:1},
+
+{q:"The contract awarded to Pixxel by the National Reconnaissance Office (NRO) has been granted under which specific programme designed to enhance commercial technological solutions?", options:["Commercial Remote Sensing Initiative (CRSI)","Strategic Commercial Enhancements Commercial Solutions Opening (CSO) programme","National Space Innovation Partnership Programme (NSIPP)","Strategic Aerospace Development Framework (SADF)"], answer:1},
+
+{q:"Pixxel, which recently secured a hyperspectral remote sensing contract from the United States National Reconnaissance Office (NRO), was founded in:", options:["2017","2018","2019","2020"], answer:2},
+
+{q:"The National Reconnaissance Office (NRO), which awarded a contract to Pixxel, is an intelligence agency associated with which country?", options:["United Kingdom","Canada","United States of America","Australia"], answer:2},
+
+{q:"IndiaAI and the Indian Council of Medical Research (ICMR) recently signed a Memorandum of Understanding (MoU) to accelerate the responsible use of Artificial Intelligence (AI) in which sector?", options:["Agriculture","Healthcare","Education","Defence"], answer:1},
+
+{q:"The MoU between IndiaAI and ICMR aims to create a unified and interoperable ecosystem specifically focused on:", options:["Digital Governance","Financial Technology","Artificial Intelligence in Healthcare","Smart Manufacturing"], answer:2},
+
+{q:"Under the IndiaAI–ICMR collaboration, which organization will provide compute infrastructure, dataset platforms and ecosystem-building support?", options:["NITI Aayog","IndiaAI","ICMR","National Health Authority"], answer:1},
+
+{q:"According to the IndiaAI and ICMR agreement, which institution will contribute biomedical expertise and curated healthcare datasets?", options:["IndiaAI","CDSCO","ICMR","AIIMS"], answer:2},
+
+{q:"The AIKosh platform, mentioned under the IndiaAI–ICMR collaboration, is intended to provide researchers and innovators access to:", options:["Classified healthcare records","Anonymised and ethics-approved health datasets, AI models and toolkits","Real-time banking transaction databases","Satellite imagery repositories"], answer:1},
+
+{q:"IndiaAI, which recently entered into an agreement with ICMR for responsible AI adoption in healthcare, was launched in:", options:["2018","2019","2024","2021"], answer:2},
+
+{q:"The Indian Council of Medical Research (ICMR), collaborating with IndiaAI on healthcare AI initiatives, was established in:", options:["1905","1911","1920","1935"], answer:1},
+
+{q:"The Council of Scientific and Industrial Research – National Institute of Science Communication and Policy Research (CSIR-NIScPR) signed an MoU with which organization to strengthen Science, Technology and Innovation (STI) policy research and science diplomacy?", options:["RIS","NITI Aayog","TERI","ICSSR"], answer:0},
+
+{q:"The partnership between CSIR-NIScPR and Research and Information System for Developing Countries (RIS) focuses primarily on strengthening collaboration in:", options:["Defence innovation","Science, Technology and Innovation policy research and science diplomacy","Renewable energy financing","Digital public infrastructure"], answer:1},
+
+{q:"The CSIR-NIScPR and RIS collaboration will particularly emphasize working groups and partnerships related to:", options:["Arctic Nations","Global South","European Union","ASEAN Secretariat"], answer:1},
+
+{q:"The National Institute of Science Communication and Policy Research (NIScPR), which signed an MoU with RIS, was established in:", options:["2019","2020","2021","2022"], answer:2},
+
+{q:"Research and Information System for Developing Countries (RIS), which recently partnered with CSIR-NIScPR, was established in:", options:["1978","1980","1983","1985"], answer:2},
+
+{q:"The Reserve Bank of India (RBI) and the European Central Bank (ECB) recently signed an MoU with the objective of enhancing cooperation in which area?", options:["Trade finance regulation","Central banking","Insurance supervision","Capital market development"], answer:1},
+
+{q:"The Memorandum of Understanding between RBI and ECB was signed by RBI Governor Dr. Sanjay Malhotra and which prominent ECB official?", options:["Christine Lagarde","Ursula von der Leyen","Roberta Metsola","Kaja Kallas"], answer:0},
+
+{q:"The European Central Bank (ECB), which recently entered into a cooperation agreement with RBI, was established in:", options:["1985","1988","1992","1998"], answer:1},
+
+{q:"The Reserve Bank of India (RBI), India's central bank that recently signed an MoU with ECB, was established in:", options:["1932","1934","1935","1937"], answer:2},
+
+{q:"Delhi Metro Rail Corporation (DMRC) partnered with Airtel Payments Bank to launch co-branded RuPay ‘On-The-Go’ cards. These cards are based on which national initiative?", options:["One District One Product","One Nation, One Card","Digital Bharat Mobility Mission","Unified Urban Transit Initiative"], answer:1},
+
+{q:"The co-branded RuPay ‘On-The-Go’ cards launched by DMRC and Airtel Payments Bank are designed to facilitate:", options:["International forex transactions","Seamless digital payments and metro travel across India","Exclusive airport transit access","Cross-border railway ticketing"], answer:1},
+
+{q:"The RuPay ‘On-The-Go’ cards introduced by DMRC and Airtel Payments Bank are National Common Mobility Cards (NCMC). These cards will be available in which formats?", options:["Credit Card and Smart Transit Pass","Debit Card and Prepaid Payment Instrument for Mass Transit Systems (PPI-MTS) Card","Only prepaid metro smart cards","Only virtual mobile wallets"], answer:1},
+
+{q:"The agreement to launch RuPay ‘On-The-Go’ National Common Mobility Cards (NCMC) was signed by Vikas Kumar of DMRC and which Airtel Payments Bank executive?", options:["Anubrata Biswas","Shashi Arora","Sanjiv Chadha","Dinesh Kumar Khara"], answer:0},
+
+{q:"Delhi Metro Rail Corporation (DMRC), which partnered with Airtel Payments Bank for mobility cards, commenced operations in:", options:["2000","2001","2002","2003"], answer:2},
+
+{q:"Airtel Payments Bank, which collaborated with DMRC to launch RuPay ‘On-The-Go’ cards, was established in:", options:["2015","2016","2017","2018"], answer:2},
+
+{q:"The Confederation of Indian Industry (CII) and the National University of Singapore Institute of Systems Science (NUS-ISS) signed an MoU to strengthen which capability among Indian enterprises?", options:["Green finance governance","Artificial Intelligence governance and digital leadership","Blockchain-based taxation","Quantum communication management"], answer:1},
+
+{q:"The collaboration between CII and NUS-ISS will be implemented through which dedicated initiative?", options:["National Digital Competency Mission","Leadership Programme on Artificial Intelligence and Governance","AI Bharat Leadership Accelerator","Enterprise Digital Excellence Framework"], answer:1},
+
+{q:"The Confederation of Indian Industry (CII), which recently partnered with NUS-ISS, was established in:", options:["1885","1890","1895","1900"], answer:2},
+
+{q:"The National University of Singapore Institute of Systems Science (NUS-ISS), associated with AI governance and leadership initiatives in India, was established in:", options:["1978","1980","1981","1985"], answer:2},
+
+{q:"D Y Patil International University (DYPIU), Pune, signed an MoU with Dassault Systèmes to establish an advanced centre focused on:", options:["Aerospace propulsion systems","Digital Engineering and Digital Manufacturing","Medical robotics and telemedicine","Quantum computing applications"], answer:1},
+
+{q:"The Digital Engineering and Digital Manufacturing Experience Centre established through the DYPIU–Dassault Systèmes collaboration will be located at DYPIU's campus in:", options:["Hinjewadi","Akurdi","Wakad","Baner"], answer:1},
+
+{q:"The DYPIU and Dassault Systèmes partnership supports national initiatives such as:", options:["Digital India and Startup India","Make in India and Industry 4.0","PM Gati Shakti and Bharatmala","National Education Policy and Skill India"], answer:1},
+
+{q:"Students participating in the Digital Engineering and Digital Manufacturing Experience Centre established through the DYPIU–Dassault Systèmes MoU are expected to benefit from:", options:["Live projects, internships, certifications and industry exposure","Guaranteed international placements","Government-funded research fellowships only","Exclusive military technology training"], answer:0},
+
+{q:"D Y Patil International University (DYPIU), which recently partnered with Dassault Systèmes, was established in:", options:["2016","2017","2018","2019"], answer:2},
+
+{q:"Dassault Systèmes, the technology company collaborating with DYPIU to establish a Digital Engineering Experience Centre, was founded in:", options:["1978","1980","1981","1985"], answer:2},
+
+{q:"Dhash Defence Systems Private Limited (DDS) signed a Memorandum of Understanding (MoU) with the Defence Research and Innovation Foundation (DRIF) of IIT Ropar to promote:", options:["Space launch vehicle development","Indigenous defence manufacturing and advanced mobility platforms","Civil aviation infrastructure","Smart city surveillance systems"], answer:1},
+
+{q:"The Defence Research and Innovation Foundation (DRIF), which partnered with Dhash Defence Systems Private Limited (DDS), functions under:", options:["IIT Delhi","IIT Bombay","IIT Ropar","IIT Kanpur"], answer:2},
+
+{q:"The MoU between Dhash Defence Systems Private Limited (DDS) and IIT Ropar's DRIF specifically focuses on the development of advanced mobility and:", options:["Hydrogen propulsion systems","Autonomous platforms","Satellite communication networks","Submarine warfare technologies"], answer:1},
+
+{q:"Identify the correct pair based on establishment year.", options:["Dhash Defence Systems Private Limited (DDS) – 2026; Defence Research and Innovation Foundation (DRIF) – 2025","Dhash Defence Systems Private Limited (DDS) – 2025; Defence Research and Innovation Foundation (DRIF) – 2026","Dhash Defence Systems Private Limited (DDS) – 2024; Defence Research and Innovation Foundation (DRIF) – 2025","Dhash Defence Systems Private Limited (DDS) – 2026; Defence Research and Innovation Foundation (DRIF) – 2024"], answer:0},
+
+{q:"The Indian Pharmacopoeia Commission (IPC) recently signed Memoranda of Understanding (MoUs) with the State Pharmacy Councils of Bihar, Maharashtra and Mizoram. The primary objective of these agreements is to strengthen which of the following areas across India?", options:["Generic medicine exports and pharmaceutical manufacturing","Medicine safety, rational drug use and pharmacovigilance activities","Clinical trial approvals and medical device regulation","Digital health records and telemedicine services"], answer:1},
+
+{q:"As part of the IPC's collaboration with State Pharmacy Councils, which publication is being promoted as a mandatory reference in hospital pharmacies?", options:["National Essential Medicines List (NEML)","Indian Drug Compendium (IDC)","National Formulary of India (NFI)","Pharmacovigilance Manual of India (PMI)"], answer:2},
+
+{q:"The recent IPC MoUs aimed at strengthening pharmacovigilance were signed with the Pharmacy Councils of which combination of states?", options:["Bihar, Gujarat and Maharashtra","Maharashtra, Mizoram and Assam","Bihar, Maharashtra and Mizoram","Bihar, Odisha and Mizoram"], answer:2},
+
+{q:"The term 'pharmacovigilance,' highlighted in the recent IPC agreements, primarily relates to:", options:["Manufacturing of generic medicines","Monitoring and improving medicine safety","Regulation of medical devices","Licensing of pharmaceutical companies"], answer:1},
+
+{q:"The Indian Cyber Crime Coordination Centre (I4C) and Reserve Bank Innovation Hub (RBIH) recently signed an MoU to strengthen AI-based detection of:", options:["Insurance frauds and tax evasion","Shell companies and money laundering","Mule accounts and cyber financial frauds","Stock market manipulation and insider trading"], answer:2},
+
+{q:"The MoU between I4C and RBIH seeks to leverage Artificial Intelligence (AI) primarily for:", options:["Predicting inflation trends","Detecting cyber-enabled financial crimes","Monitoring foreign exchange reserves","Managing public sector banking reforms"], answer:1},
+
+{q:"The agreement to boost AI-based detection of mule accounts was signed by Roopa M of I4C and which RBIH official?", options:["Rajesh Bansal","Sahil Kinni","Sanjay Malhotra","Shaktikanta Das"], answer:1},
+
+{q:"The Indian Cyber Crime Coordination Centre (I4C), which recently partnered with RBIH, was established in:", options:["2016","2017","2018","2019"], answer:2},
+
+{q:"The Reserve Bank Innovation Hub (RBIH), associated with AI-based cyber fraud detection initiatives, was established in:", options:["2020","2021","2022","2023"], answer:2},
+
+{q:"The Ministry of Ports, Shipping and Waterways (MoPSW) recently signed a tripartite MoU for the development of India's first Mega Greenfield Shipyard. The proposed shipyard will be located at:", options:["Kochi, Kerala","Paradip, Odisha","Kandla, Gujarat","Thoothukudi, Tamil Nadu"], answer:3},
+
+{q:"The Mega Greenfield Shipyard project at Thoothukudi is being developed under which initiative?", options:["Sagarmala 2.0","Maritime India Vision 2030","VOYAGES","PM Gati Shakti Maritime Programme"], answer:2},
+
+{q:"In the context of the Mega Greenfield Shipyard project, the acronym 'VOYAGES' stands for:", options:["Vision for Oceanic Yard Advancement and Global Economic Scale","Shared Vision for Operation of Yard Assisted Growth with Efficiency and Scale","Value-Oriented Yard and Growth Enhancement Strategy","Visionary Operations for Yield, Advancement and Green Engineering Systems"], answer:1},
+
+{q:"The development of India's first Mega Greenfield Shipyard aligns with which long-term maritime vision?", options:["Maritime India Vision 2030","Maritime Amrit Kaal Vision 2047 (MAKV 2047)","Blue Economy Mission 2050","National Logistics Vision 2040"], answer:1},
+
+{q:"Which Union Minister currently heads the Ministry of Ports, Shipping and Waterways (MoPSW)?", options:["Nitin Gadkari","Sarbananda Sonowal","Kiren Rijiju","Ashwini Vaishnaw"], answer:1},
+
+{q:"The Ministry of Ports, Shipping and Waterways (MoPSW) signed the Mega Greenfield Shipyard MoU with HD KSOE, NSHIP-TN and:", options:["Cochin Shipyard Limited","Shipping Corporation of India","Sagarmala Finance Corporation Limited (SMFCL)","Inland Waterways Authority of India"], answer:2},
+
+{q:"IndiaAI Mission recently signed an MoU with Karya, a Bengaluru-based nonprofit organization, to strengthen:", options:["Quantum computing adoption","Semiconductor manufacturing","Inclusive Artificial Intelligence ecosystem development","Cybersecurity awareness programmes"], answer:2},
+
+{q:"The IndiaAI Mission–Karya collaboration seeks to increase accessibility of the AI economy through collaboration in:", options:["Trade, logistics and exports","Data, technology and capacity building","Banking, insurance and taxation","Defence, aerospace and robotics"], answer:1},
+
+{q:"A major focus area of the IndiaAI Mission and Karya partnership is the development, curation and sharing of:", options:["Satellite imagery databases","High-quality language datasets","Banking transaction archives","Geospatial defence maps"], answer:1},
+
+{q:"The IndiaAI Mission–Karya agreement includes technical collaboration aimed at strengthening which data infrastructure platform?", options:["DigiLocker","Bhashini","AIKosh","Aarogya Setu"], answer:2},
+
+{q:"IndiaAI Mission, which recently signed an MoU with Karya, was launched in:", options:["2018","2019","2024","2021"], answer:2},
+
+{q:"The Investor Education and Protection Fund Authority (IEPFA) and Prasar Bharati signed an MoU to strengthen:", options:["Public health awareness campaigns","Investor education and awareness initiatives","Financial inclusion through banking correspondents","Digital literacy among students"], answer:1},
+
+{q:"Under the IEPFA–Prasar Bharati collaboration, investor awareness messages will be disseminated primarily through:", options:["FM community radio stations only","Social media advertisements","Informative scroll messages on Doordarshan channels","Banking kiosks and ATMs"], answer:2},
+
+{q:"The MoU between IEPFA and Prasar Bharati was signed in:", options:["Mumbai","Bengaluru","Chennai","New Delhi"], answer:3},
+
+{q:"The IEPFA–Prasar Bharati agreement was signed by Lt. Col. Aditya Sinha representing IEPFA and which Prasar Bharati official?", options:["Gaurav Dwivedi","Mayank Agrawal","Sanjay Prasad","Shashi Shekhar Vempati"], answer:2},
+
+{q:"Prasar Bharati, India's Public Service Broadcaster, was established in:", options:["1995","1996","1997","1998"], answer:2},
+
+{q:"Which of the following entities function under Prasar Bharati?", options:["DD News and Press Information Bureau","Doordarshan and All India Radio","Akashvani and PIB only","DD Sports and Digital India Corporation"], answer:1},
+
+{q:"The Investor Education and Protection Fund Authority (IEPFA), which recently partnered with Prasar Bharati, was established in:", options:["2014","2015","2016","2017"], answer:2},
+
+{q:"Larsen & Toubro Limited (L&T) recently entered into a strategic partnership with Exail Technologies to deliver advanced systems for which armed force?", options:["Indian Army","Indian Air Force","Indian Coast Guard","Indian Navy"], answer:3},
+
+{q:"The L&T–Exail Technologies partnership is focused on developing:", options:["Long-range ballistic missile systems","Unmanned Mine Countermeasure (MCM) systems","Aircraft carrier propulsion systems","Strategic communication satellites"], answer:1},
+
+{q:"The Unmanned Mine Countermeasure (MCM) suite developed under the L&T–Exail partnership will primarily be used for:", options:["Deep-sea oil exploration","Detection, identification and neutralisation of naval mines","Underwater cargo transportation","Oceanographic data collection"], answer:1},
+
+{q:"Under the strategic partnership for Mine Countermeasure systems, Larsen & Toubro (L&T) will function as:", options:["Technology partner","Financial investor","Prime contractor","Certification authority"], answer:2},
+
+{q:"In the L&T–Exail Technologies collaboration for Unmanned MCM systems, Exail Technologies will serve as:", options:["Prime contractor","Technology partner","Financial guarantor","Logistics operator"], answer:1},
+
+{q:"Google LLC and Blackstone Inc. recently announced a joint venture (JV) to establish an Artificial Intelligence cloud infrastructure company with an initial equity investment of:", options:["USD 2 billion","USD 3 billion","USD 5 billion","USD 10 billion"], answer:2},
+
+{q:"The AI cloud infrastructure company being established by Google and Blackstone will focus significantly on which hardware architecture?", options:["FPGA Infrastructure","TPU Infrastructure","ASIC Banking Networks","Quantum Processing Arrays"], answer:1},
+
+{q:"Benjamin Treynor Sloss has been appointed as the:", options:["Chairman of Alphabet Inc.","President of Blackstone AI Ventures","CEO of the new AI cloud infrastructure venture","CTO of Google Cloud"], answer:2},
+
+{q:"Google LLC, whose parent company is Alphabet Inc., was founded in:", options:["1996","1997","1998","1999"], answer:2},
+
+{q:"Blackstone Inc., which partnered with Google in the USD 5 billion AI cloud venture, was established in:", options:["1983","1984","1985","1986"], answer:2},
+
+{q:"Mahindra & Mahindra (M&M) and DBS Bank recently signed an MoU to launch India's first sustainability-linked dealer financing scheme in which sector?", options:["Renewable energy","Real estate","Automotive","Aviation"], answer:2},
+
+{q:"Under the sustainability-linked dealer financing scheme launched by Mahindra & Mahindra and DBS Bank, authorised dealers will receive preferential interest rates linked to their:", options:["Export performance","Sales growth","Environmental performance","Market capitalization"], answer:2},
+
+{q:"The framework used under the Mahindra–DBS Bank green dealer financing initiative evaluates dealers based on which set of parameters?", options:["Capital, Asset Quality and Liquidity (CAL)","Economic, Financial and Operational (EFO) metrics","Environmental, Social and Governance (ESG) parameters","Risk, Return and Revenue (RRR) indicators"], answer:2},
+
+{q:"The National Commodities and Derivatives Exchange Limited (NCDEX) recently launched India's first exchange-traded weather derivatives contract. What is the official name of this pioneering weather-risk trading instrument?", options:["RAININDIA","MONSOONX","RAINMUMBAI","WEATHERDEX"], answer:2},
+
+{q:"The weather derivatives contract 'RAINMUMBAI', launched by NCDEX, has primarily been designed to help market participants hedge financial exposure arising from:", options:["Cyclone-related damages across coastal India","Temperature fluctuations in metropolitan cities","Rainfall extremes and variability in Mumbai and surrounding regions","Agricultural commodity price volatility"], answer:2},
+
+{q:"India's first exchange-traded weather derivatives contract 'RAINMUMBAI' officially came into effect on:", options:["May 1, 2026","June 1, 2026","July 1, 2026","August 1, 2026"], answer:1},
+
+{q:"The 'RAINMUMBAI' weather derivatives contract was jointly developed by the Indian Institute of Technology Bombay (IIT-B) and which other institution?", options:["National Centre for Medium Range Weather Forecasting","India Meteorological Department (IMD)","Indian Institute of Tropical Meteorology","National Disaster Management Authority"], answer:1},
+
+{q:"Under the NCDEX weather derivatives contract 'RAINMUMBAI', the ticket size has been fixed at:", options:["0.5 mm","1 mm","5 mm","10 mm"], answer:1},
+
+{q:"The lot multiplier under NCDEX's 'RAINMUMBAI' contract has been specified as:", options:["Rs 25 per mm","Rs 50 per mm","Rs 75 per mm","Rs 100 per mm"], answer:1},
+
+{q:"For settlement and risk measurement purposes, the 'RAINMUMBAI' weather derivatives contract uses rainfall data covering which period?", options:["1981–2010","1985–2015","1991–2020","2001–2025"], answer:2},
+
+{q:"The Memorandum of Understanding (MoU) signed between Tata Power Company Limited (TPCL) and Bhutan's Druk Green Power Corporation Limited (DGPC) seeks to establish a framework for cooperation in:", options:["Hydrogen fuel development","Clean energy development","Cross-border transmission tariff reforms","Nuclear power collaboration"], answer:1},
+
+{q:"Under the clean energy cooperation framework signed between Tata Power Company Limited (TPCL) and Druk Green Power Corporation Limited (DGPC), the target is to develop approximately how much clean energy capacity in Bhutan?", options:["2,000 MW","3,500 MW","5,000 MW","7,500 MW"], answer:2},
+
+{q:"The clean energy partnership between Tata Power Company Limited (TPCL) and Bhutan's Druk Green Power Corporation Limited (DGPC) was signed by Dr. Praveer Sinha and:", options:["Lotay Tshering","Dasho Chhewang Rinzin","Tandi Dorji","Ugyen Tshering"], answer:1},
+
+{q:"Dasho Chhewang Rinzin, associated with the recent clean energy MoU with Tata Power, serves as the Managing Director of:", options:["Bhutan Power Corporation","Druk Green Power Corporation Limited","Bhutan Electricity Authority","Bhutan Renewable Energy Corporation"], answer:1},
+
+{q:"The recently announced renewable energy platform 'North Star' has been launched through a partnership between British International Investment (BII) and:", options:["Temasek Holdings","Copenhagen Infrastructure Partners (CIP)","Norfund","Masdar Capital"], answer:1},
+
+{q:"The renewable energy initiative 'North Star', launched by British International Investment (BII) and Copenhagen Infrastructure Partners (CIP), has an initial platform size of:", options:["USD 100 million","USD 200 million","USD 300 million","USD 500 million"], answer:2},
+
+{q:"Under the 'North Star' renewable energy platform, British International Investment (BII) and Copenhagen Infrastructure Partners (CIP) will each invest up to:", options:["USD 75 million","USD 100 million","USD 150 million","USD 200 million"], answer:2},
+
+{q:"The renewable energy platform 'North Star' aims to support India's clean energy transition by generating more than how many megawatt-hours (MWh) of clean energy annually?", options:["1 million MWh","2 million MWh","3 million MWh","4 million MWh"], answer:3},
+
+{q:"The SEBI-backed National Institute of Securities Markets (NISM) recently signed an MoU with the Indian Institute of Corporate Affairs (IICA) to strengthen cooperation in which areas?", options:["Insurance regulation and pension reforms","Corporate governance, ESG practices and capital markets","FinTech regulation and digital payments","Tax administration and public finance"], answer:1},
+
+{q:"The Memorandum of Understanding between the National Institute of Securities Markets (NISM) and the Indian Institute of Corporate Affairs (IICA) seeks to enhance collaboration particularly in Environmental, Social and Governance practices, commonly referred to as:", options:["ESG","CSR","SDG","GRC"], answer:0},
+
+{q:"The National Institute of Securities Markets (NISM), which recently entered into an MoU with IICA, was established in:", options:["2004","2005","2006","2007"], answer:2},
+
+{q:"The Indian Institute of Corporate Affairs (IICA), associated with the recent ESG and governance collaboration, was established in:", options:["2006","2007","2008","2009"], answer:2},
+
+{q:"The Securities and Exchange Board of India (SEBI), which backs NISM, was originally established in:", options:["1986","1987","1988","1990"], answer:2},
+
+{q:"SEBI received statutory powers through an Act of Parliament in which year?", options:["1991","1992","1993","1994"], answer:1},
+
+{q:"The Department of Posts and Flipkart recently signed an agreement aimed at strengthening India's e-commerce logistics ecosystem through:", options:["Cross-border shipping services","Last-mile parcel delivery services","Drone-based logistics operations","Blockchain-enabled warehousing"], answer:1},
+
+{q:"Under the agreement between the Department of Posts and Flipkart, India Post will provide last-mile delivery support for which category of shipments?", options:["Only prepaid parcels","Only cash-on-delivery parcels","Both prepaid and cash-on-delivery parcels","Only international parcels"], answer:2},
+
+{q:"Which of the following features has specifically been included under the Department of Posts–Flipkart parcel delivery agreement?", options:["Satellite tracking and biometric verification","OTP-based authentication and real-time tracking","Blockchain settlement and e-KYC validation","AI-powered customs clearance"], answer:1},
+
+{q:"A major advantage for Flipkart under the recent agreement is access to India Post's extensive network comprising approximately:", options:["80,000 post offices","1 lakh post offices","1.6 lakh post offices","2 lakh post offices"], answer:2},
+
+{q:"The Department of Posts, which recently partnered with Flipkart for parcel delivery services, was established in:", options:["1850","1852","1854","1856"], answer:2},
+
+{q:"India Post is widely recognized as:", options:["Asia's largest courier company","The world's largest postal network","India's first logistics enterprise","The largest postal regulator in the world"], answer:1},
+
+{q:"The National Highways Authority of India (NHAI) signed an MoU with the Norwegian Geotechnical Institute (NGI) primarily for consultancy support in:", options:["Urban metro construction","Tunnel engineering, slope stability and capacity building","Railway signaling systems","Port modernization projects"], answer:1},
+
+{q:"The Memorandum of Understanding between NHAI and the Norwegian Geotechnical Institute (NGI) was signed in:", options:["Stockholm","Copenhagen","Helsinki","Oslo"], answer:3},
+
+{q:"The NHAI–NGI agreement includes consultancy support for tunnel feasibility studies, DPR preparation, safety audits and:", options:["Airport runway construction","Slope stability assessment","Hydropower generation planning","Coastal tourism development"], answer:1},
+
+{q:"Which advanced monitoring technique has specifically been included under the scope of the NHAI–NGI cooperation framework?", options:["LiDAR terrain mapping","InSAR data analysis","Quantum geospatial modelling","GNSS atmospheric tracking"], answer:1},
+
+{q:"The consultancy agreement between NHAI and the Norwegian Geotechnical Institute (NGI) has been signed for a duration of:", options:["3 years","4 years","5 years","10 years"], answer:2},
+
+{q:"The National Highways Authority of India (NHAI) was established in:", options:["1986","1987","1988","1989"], answer:2},
+
+{q:"AYUSHEXCIL and the Spices Board of India recently signed an MoU to promote globally:", options:["Organic fertilizers and herbal cosmetics","Ayush products and medicinal spices","Agricultural machinery exports","Marine food products"], answer:1},
+
+{q:"The AYUSHEXCIL–Spices Board collaboration aims to strengthen India's leadership in which broad domain?", options:["Advanced manufacturing","Traditional wellness and natural products","Digital healthcare technologies","Biotechnology exports"], answer:1},
+
+{q:"Which special branding campaign has been launched under the AYUSHEXCIL and Spices Board partnership?", options:["Heal with India","Spice for Life","Spice and Heal","Ayush Global Connect"], answer:2},
+
+{q:"The headquarters of the Spices Board of India is located in:", options:["Thiruvananthapuram","Kochi","Mangaluru","Coimbatore"], answer:1},
+
+{q:"Tata Consultancy Services (TCS) recently became the first Global Systems Integrator (GSI) to partner with which Artificial Intelligence company for enterprise GenAI solutions?", options:["Anthropic","Cohere","Mistral AI","Perplexity AI"], answer:2},
+
+{q:"The partnership between Tata Consultancy Services (TCS) and Mistral AI aims to deliver advanced enterprise Generative Artificial Intelligence (GenAI) solutions primarily for:", options:["Space exploration agencies only","Global clients across industries","Defence establishments exclusively","Academic institutions alone"], answer:1},
+
+{q:"According to the announcement, the TCS–Mistral AI collaboration will focus on sectors including BFSI, manufacturing, healthcare and:", options:["Agriculture","Public sector","Mining","Telecommunications"], answer:1},
+
+];
+
+// ===============================
+// VARIABLES
+// ===============================
+
+let userAnswers = new Array(questions.length).fill(null);
+
+let markedForReview = new Array(questions.length).fill(false);
+
+let submitted = false;
+
+// ===============================
+// LOAD QUIZ
+// ===============================
+
+function loadQuiz(){
+
+    const quizDiv = document.getElementById("quiz");
+
+    questions.forEach((question,index)=>{
+
+        const qDiv = document.createElement("div");
+
+        qDiv.classList.add("question");
+
+        qDiv.id = `question_${index}`;
+
+        qDiv.innerHTML = `
+        <h3>Q${index+1}. ${question.q}</h3>
+        `;
+
+        question.options.forEach((option,optIndex)=>{
+
+            const opt = document.createElement("div");
+
+            opt.classList.add("option");
+
+            opt.innerText = option;
+
+            opt.onclick = ()=>selectOption(index,optIndex,opt);
+
+            opt.id = `q${index}_opt${optIndex}`;
+
+            qDiv.appendChild(opt);
+
+        });
+
+        // MARK BUTTON
+
+        const markBtn = document.createElement("button");
+
+        markBtn.innerText = "Mark For Review";
+
+        markBtn.classList.add("mark-btn");
+
+        markBtn.onclick = ()=>toggleMark(index,markBtn);
+
+        qDiv.appendChild(markBtn);
+
+        // CLEAR BUTTON
+
+        const clearBtn = document.createElement("button");
+
+        clearBtn.innerText = "Clear";
+
+        clearBtn.classList.add("clear-btn");
+
+        clearBtn.onclick = ()=>clearAnswer(index);
+
+        qDiv.appendChild(clearBtn);
+
+        quizDiv.appendChild(qDiv);
+
+    });
+
+}
+
+// ===============================
+// SELECT OPTION
+// ===============================
+
+function selectOption(qIndex,optIndex,element){
+
+    if(submitted) return;
+
+    userAnswers[qIndex] = optIndex;
+
+    const options = document.querySelectorAll(`[id^="q${qIndex}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+    element.classList.add("selected");
+
+}
+
+// ===============================
+// MARK FOR REVIEW
+// ===============================
+
+function toggleMark(index,button){
+
+    markedForReview[index] = !markedForReview[index];
+
+    const questionBox = document.getElementById(`question_${index}`);
+
+    if(markedForReview[index]){
+
+        button.classList.add("marked");
+
+        button.innerText = "Marked For Review";
+
+        questionBox.classList.add("review-marked");
+
+    }else{
+
+        button.classList.remove("marked");
+
+        button.innerText = "Mark For Review";
+
+        questionBox.classList.remove("review-marked");
+
+    }
+
+}
+
+// ===============================
+// CLEAR ANSWER
+// ===============================
+
+function clearAnswer(index){
+
+    if(submitted) return;
+
+    userAnswers[index] = null;
+
+    const options = document.querySelectorAll(`[id^="q${index}_opt"]`);
+
+    options.forEach(opt=>{
+        opt.classList.remove("selected");
+    });
+
+}
+
+// ===============================
+// SUBMIT QUIZ
+// ===============================
+
+function submitQuiz(){
+
+    if(submitted) return;
+
+    submitted = true;
+
+    clearInterval(timer);
+
+    let score = 0;
+
+    let correctCount = 0;
+    let wrongCount = 0;
+    let unansweredCount = 0;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        if(userAns === null){
+
+            unansweredCount++;
+
+        }
+        else if(userAns === question.answer){
+
+            score += 1;
+            correctCount++;
+
+        }
+        else{
+
+            score -= 0.25;
+            wrongCount++;
+
+        }
+
+    });
+
+    let attempted = correctCount + wrongCount;
+
+    let accuracy = attempted > 0
+    ? ((correctCount/attempted)*100).toFixed(2)
+    : 0;
+
+    document.body.innerHTML = `
+
+    <div class="container">
+
+        <div class="result-box">
+
+            <h1>Quiz Submitted ✅</h1>
+
+            <h2>Total Score: ${score.toFixed(2)}</h2>
+
+            <h3>Correct Answers: ${correctCount}</h3>
+
+            <h3>Wrong Answers: ${wrongCount}</h3>
+
+            <h3>Unanswered Questions: ${unansweredCount}</h3>
+
+            <h3>Accuracy: ${accuracy}%</h3>
+
+            <button class="review-btn" onclick="reviewAnswers()">
+            Review Answers
+            </button>
+
+            <div id="reviewSection"></div>
+
+        </div>
+
+    </div>
+
+    `;
+
+}
+
+// ===============================
+// REVIEW ANSWERS
+// ===============================
+
+function reviewAnswers(){
+
+    const reviewSection = document.getElementById("reviewSection");
+
+    let html = `<h1 style="margin-top:40px;">Review Section</h1>`;
+
+    questions.forEach((question,index)=>{
+
+        const userAns = userAnswers[index];
+
+        let status = "";
+        let marks = "";
+
+        if(userAns === null){
+
+            status = `<span class="unanswered">Unanswered</span>`;
+            marks = `0 Marks`;
+
+        }
+        else if(userAns === question.answer){
+
+            status = `<span class="correct">Correct ✅</span>`;
+            marks = `+1 Mark`;
+
+        }
+        else{
+
+            status = `<span class="wrong">Wrong ❌</span>`;
+            marks = `-0.25 Mark`;
+
+        }
+
+        html += `
+
+        <div class="review-question">
+
+            <h3>Q${index+1}. ${question.q}</h3>
+
+            <p>${status}</p>
+
+            <p><b>Marks:</b> ${marks}</p>
+
+            <p>
+            <b>Your Answer:</b>
+            ${
+                userAns === null
+                ? "Not Attempted"
+                : question.options[userAns]
+            }
+            </p>
+
+            <div class="correct-answer">
+            <b>Correct Answer:</b>
+            ${question.options[question.answer]}
+            </div>
+
+        </div>
+
+        `;
+
+    });
+
+    reviewSection.innerHTML = html;
+
+}
+
+// ===============================
+// TIMER
+// ===============================
+
+let time = 1800;
+
+let timer;
+
+let isPaused = false;
+
+function startTimer(){
+
+    timer = setInterval(()=>{
+
+        if(!isPaused){
+
+            let minutes = Math.floor(time/60);
+
+            let seconds = time%60;
+
+            document.getElementById("timer").innerText =
+            `Time Left: ${minutes}:${seconds < 10 ? '0'+seconds : seconds}`;
+
+            time--;
+
+            if(time < 0){
+
+                clearInterval(timer);
+
+                alert("Time is up! Quiz auto-submitted.");
+
+                submitQuiz();
+
+            }
+
+        }
+
+    },1000);
+
+}
+
+// ===============================
+// PAUSE TIMER
+// ===============================
+
+function pauseTimer(){
+
+    if(submitted) return;
+
+    isPaused = true;
+
+    document.getElementById("pauseBtn").disabled = true;
+
+    document.getElementById("resumeBtn").disabled = false;
+
+    // Disable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.add("disabled-option");
+    });
+
+    // Disable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = true;
+        btn.classList.add("disabled-btn");
+    });
+
+}
+// ===============================
+// RESUME TIMER
+// ===============================
+
+function resumeTimer(){
+
+    if(submitted) return;
+
+    isPaused = false;
+
+    document.getElementById("pauseBtn").disabled = false;
+
+    document.getElementById("resumeBtn").disabled = true;
+
+    // Enable options
+    document.querySelectorAll(".option").forEach(opt=>{
+        opt.classList.remove("disabled-option");
+    });
+
+    // Enable buttons
+    document.querySelectorAll(".mark-btn, .clear-btn").forEach(btn=>{
+        btn.disabled = false;
+        btn.classList.remove("disabled-btn");
+    });
+
+}
+// ===============================
+
+loadQuiz();
+
+startTimer();
+
+</script>
+
+</body>
+</html>
